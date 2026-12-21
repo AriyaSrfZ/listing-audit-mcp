@@ -9,6 +9,7 @@ import sys
 from audit import audit_listing, audit_batch
 from schema_diff import diff_schemas
 from clean import clean_csv, profile_csv
+from dockerfile_audit import check as dockerfile_check, audit as dockerfile_audit
 
 MAX_SCHEMA_CHARS = 200000
 
@@ -68,6 +69,26 @@ TOOLS = [
                                        "dedupe": {"type": "boolean"}},
                         "required": ["csv_text"]},
     },
+    {
+        "name": "dockerfile_check",
+        "description": "Quick verdict on a Dockerfile: score 0-100, "
+                       "SHIP/FIX_FIRST/DO_NOT_SHIP, top 3 findings. "
+                       "Input: {dockerfile_text: string}. Cap 500KB.",
+        "inputSchema": {"type": "object",
+                        "properties": {"dockerfile_text": {"type": "string"}},
+                        "required": ["dockerfile_text"]},
+    },
+    {
+        "name": "dockerfile_audit",
+        "description": "Full Dockerfile audit: unpinned base, root user, "
+                       "curl|sh, baked secrets (redacted), apt/pip/npm "
+                       "hygiene, cache order, shell-form CMD, EXPOSE "
+                       "validity. Line numbers + fixes. "
+                       "Input: {dockerfile_text: string}. Cap 500KB/2000 lines.",
+        "inputSchema": {"type": "object",
+                        "properties": {"dockerfile_text": {"type": "string"}},
+                        "required": ["dockerfile_text"]},
+    },
 ]
 
 
@@ -81,7 +102,7 @@ def handle(req):
     if method == "initialize":
         result = {"protocolVersion": "2024-11-05",
                   "capabilities": {"tools": {}},
-                  "serverInfo": {"name": "listing-audit", "version": "0.3.0"}}
+                  "serverInfo": {"name": "listing-audit", "version": "0.4.0"}}
     elif method == "ping":
         result = {}
     elif method == "tools/list":
@@ -107,6 +128,10 @@ def handle(req):
             elif name == "csv_clean":
                 payload = clean_csv(args.get("csv_text"),
                                     dedupe=bool(args.get("dedupe", True)))
+            elif name == "dockerfile_check":
+                payload = dockerfile_check(args.get("dockerfile_text"))
+            elif name == "dockerfile_audit":
+                payload = dockerfile_audit(args.get("dockerfile_text"))
             else:
                 return _err(req, "unknown tool %s" % name)
         except (ValueError, TypeError) as exc:

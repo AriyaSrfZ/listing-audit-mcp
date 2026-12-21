@@ -4,7 +4,7 @@ description: >-
   Agent-seller utility tools in one server: score an x402 or MCP paid-service
   listing for agent-buyability (single or batch of 50), check a JSON Schema
   or MCP inputSchema update for breaking changes before you ship it, and
-  profile or clean CSV text in one call. Every tool returns structured JSON
+  profile or clean CSV text, and audit a Dockerfile before it ships. Every tool returns structured JSON
   an agent can branch on.
 runtime: python
 entry: server.py
@@ -36,3 +36,9 @@ pricing:
     - name: csv_clean
       price: "0.02"
       description: Return cleaned CSV text plus profile report
+    - name: dockerfile_check
+      price: "0.01"
+      description: Quick Dockerfile verdict score and top findings
+    - name: dockerfile_audit
+      price: "0.02"
+      description: Full Dockerfile audit with line numbers and fixes
