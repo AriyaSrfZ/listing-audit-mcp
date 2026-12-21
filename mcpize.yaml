@@ -1,0 +1,27 @@
+version: 1
+name: listing-audit
+description: >-
+  Score an x402 or MCP paid-service listing for agent-buyability before you
+  pay to list it: resource URL, description, price sanity, payTo, network,
+  and discovery metadata. Returns score 0-100, failed checks, and a verdict.
+runtime: python
+entry: server.py
+build:
+  install: pip install .
+startCommand:
+  type: stdio
+  command: python
+  args:
+    - server.py
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xD237b471d6547B53e33D9294be7D33F1e447bc8d"
+  asset: usdc
+  tools:
+    - name: audit_listing
+      price: "0.01"
+      description: Audit one x402/MCP listing for agent-buyability
+    - name: audit_batch
+      price: "0.02"
+      description: Audit up to 50 listings in one call
