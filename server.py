@@ -29,7 +29,7 @@ def payment_required(resource_url: str) -> dict:
             "input": {"type": "http", "method": "POST",
                       "example": {"listing": {"resource": "https://example.com/api",
                                               "description": "Example paid endpoint.",
-                                              "accepts": []}}},
+                                              "accepts": [{}]}}},
             "output": {"type": "json",
                        "example": {"score": 88, "verdict": "LISTABLE"}},
         }}},
@@ -60,7 +60,11 @@ TOOLS = [{
 
 def handle(req: dict) -> dict:
     method = req.get("method", "")
-    if method == "tools/list":
+    if method.startswith("notifications/"):
+        return None
+    if method == "ping":
+        result = {}
+    elif method == "tools/list":
         result = {"tools": TOOLS}
     elif method == "tools/call":
         params = req.get("params") or {}
@@ -92,4 +96,6 @@ if __name__ == "__main__":
     for line in sys.stdin:
         line = line.strip()
         if line:
-            print(json.dumps(handle(json.loads(line))), flush=True)
+            resp = handle(json.loads(line))
+            if resp is not None:
+                print(json.dumps(resp), flush=True)
