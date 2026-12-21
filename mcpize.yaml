@@ -7,7 +7,7 @@ description: >-
 runtime: python
 entry: server.py
 build:
-  install: pip install .
+  install: "true"
 startCommand:
   type: stdio
   command: python
