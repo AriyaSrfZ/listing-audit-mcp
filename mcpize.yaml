@@ -1,9 +1,11 @@
 version: 1
 name: listing-audit
 description: >-
-  Score an x402 or MCP paid-service listing for agent-buyability before you
-  pay to list it: resource URL, description, price sanity, payTo, network,
-  and discovery metadata. Returns score 0-100, failed checks, and a verdict.
+  Agent-seller utility tools in one server: score an x402 or MCP paid-service
+  listing for agent-buyability (single or batch of 50), check a JSON Schema
+  or MCP inputSchema update for breaking changes before you ship it, and
+  profile or clean CSV text in one call. Every tool returns structured JSON
+  an agent can branch on.
 runtime: python
 entry: server.py
 build:
@@ -25,3 +27,12 @@ pricing:
     - name: audit_batch
       price: "0.02"
       description: Audit up to 50 listings in one call
+    - name: schema_diff
+      price: "0.02"
+      description: Breaking-change diff of old vs new JSON Schema / MCP inputSchema
+    - name: csv_profile
+      price: "0.01"
+      description: Profile CSV text before import or analysis
+    - name: csv_clean
+      price: "0.02"
+      description: Return cleaned CSV text plus profile report
