@@ -18,7 +18,7 @@ def _parse(text):
         if m: parsed.append({"line":ln,"instr":m.group(1).upper(),"rest":m.group(2).strip()})
     return parsed
 def audit(text):
-    if not isinstance(text,str) or not text.strip(): return {"error":"dockerfile_text_required"}
+    if not isinstance(text,str) or not text.strip(): return {"error":"dockerfile_text_required","score":0,"verdict":"DO_NOT_SHIP","findings":[]}
     if len(text.encode())>MAX_BYTES: return {"error":"too_large","max_bytes":MAX_BYTES}
     ins=_parse(text); f=[]
     def add(code,sev,line,msg,fix): f.append({"code":code,"severity":sev,"line":line,"message":msg,"fix":fix})
@@ -79,7 +79,7 @@ def audit(text):
     runs=sum(1 for x in ins if x["instr"]=="RUN")
     if runs>15: add("DF018","info",ins[-1]["line"] if ins else 1,f"{runs} RUN layers","Combine related RUN steps")
     ded={"error":15,"warning":6,"info":2}
-    score=max(0,100-sum(ded[x["severity"]] for x in f))
+    score=max(0,100-sum(ded[x["severity"]] for x in f)) if stages else 0
     verdict="SHIP" if score>=85 else ("FIX_FIRST" if score>=60 else "DO_NOT_SHIP")
     counts={s:sum(1 for x in f if x["severity"]==s) for s in ded}
     return {"score":score,"verdict":verdict,"stages":len(stages),"instructions":len(ins),

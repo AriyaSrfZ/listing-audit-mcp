@@ -30,7 +30,7 @@ def audit_listing(listing: dict) -> dict:
     prices = []
     for a in accepts:
         try:
-            prices.append(int(a["amount"]) / 1e6)
+            prices.append(int(a.get("amount") or a["maxAmountRequired"]) / 1e6)
         except Exception:
             pass
         add("payto_valid_address", bool(ADDR.match(str(a.get("payTo", "")))),

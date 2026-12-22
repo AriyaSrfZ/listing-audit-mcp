@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "listing-audit"
-version = "0.4.0"
-description = "Agent-seller utility MCP tools: listing audit, schema diff, CSV profile/clean"
+version = "0.8.0"
+description = "Agent-seller + ship-safety MCP tools: listing audit, schema diff, CSV, Dockerfile/compose/nginx/Kubernetes/Terraform audits, x402 spend guard"
 requires-python = ">=3.9"
 
 [tool.setuptools]
-py-modules = ["audit", "schema_diff", "clean", "dockerfile_audit", "server"]
+py-modules = ["audit", "schema_diff", "clean", "dockerfile_audit", "compose_audit", "nginx_audit", "k8s_audit", "tf_audit", "spend_guard", "server"]

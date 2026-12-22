@@ -4,8 +4,10 @@ description: >-
   Agent-seller utility tools in one server: score an x402 or MCP paid-service
   listing for agent-buyability (single or batch of 50), check a JSON Schema
   or MCP inputSchema update for breaking changes before you ship it, and
-  profile or clean CSV text, and audit a Dockerfile before it ships. Every tool returns structured JSON
-  an agent can branch on.
+  profile or clean CSV text, and audit a Dockerfile, docker-compose file,
+  nginx config, Kubernetes manifests, or Terraform/HCL before they ship, and check a proposed x402/USDC payment against a fail-closed spend policy before signing it. Every tool returns structured JSON an
+  agent can branch on. Outcome-priced: a quick verdict costs less than a
+  full line-by-line audit with fixes.
 runtime: python
 entry: server.py
 build:
@@ -42,3 +44,33 @@ pricing:
     - name: dockerfile_audit
       price: "0.02"
       description: Full Dockerfile audit with line numbers and fixes
+    - name: compose_check
+      price: "0.01"
+      description: Quick docker-compose verdict score and top findings
+    - name: compose_audit
+      price: "0.02"
+      description: Full docker-compose security audit with line numbers and fixes
+    - name: nginx_check
+      price: "0.01"
+      description: Quick nginx config verdict score and top findings
+    - name: nginx_audit
+      price: "0.02"
+      description: Full nginx config security audit with line numbers and fixes
+    - name: k8s_check
+      price: "0.01"
+      description: Quick Kubernetes manifest verdict score and top findings
+    - name: k8s_audit
+      price: "0.02"
+      description: Full static Kubernetes manifest audit with findings and fixes
+    - name: tf_check
+      price: "0.01"
+      description: Quick Terraform/HCL verdict score and top findings
+    - name: tf_audit
+      price: "0.02"
+      description: Full static Terraform/HCL security audit with line numbers and fixes
+    - name: spend_check
+      price: "0.01"
+      description: Fail-closed buyer-side x402 spend policy check ALLOW/REVIEW/DENY
+    - name: spend_audit
+      price: "0.02"
+      description: Full spend-policy audit with payment-history signals
