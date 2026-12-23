@@ -95,3 +95,28 @@ prices are set so one useful audit costs less than one cent of agent time
 saved. Input caps: 50 listings, 200,000 schema characters, 200,000 CSV
 characters / 5,000 rows, 500KB per Dockerfile/compose (2,000 lines) or
 nginx config (3,000 lines), 500KB / 100 documents per Kubernetes manifest bundle, 500KB per Terraform/HCL input.
+
+## Endpoint and setup
+
+Hosted MCP endpoint: `https://listing-audit-mcp.mcpize.run/mcp`
+(streamable HTTP). No account, API key or signup: each `tools/call` answers
+HTTP 402 with an x402 payment request (exact scheme, USDC on Base);
+pay per call with any x402 client and retry with the payment header.
+Prices: `*_check` / profile / score tools $0.01, `*_audit` / batch / clean /
+schema tools $0.02, as listed per tool above.
+
+Example unpaid call:
+
+```bash
+curl -s -X POST https://listing-audit-mcp.mcpize.run/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"dockerfile_check","arguments":{"dockerfile_text":"FROM alpine\nUSER nobody\n"}}}'
+# -> HTTP 402, with the payment terms (amount, asset, payTo) in the JSON body
+```
+
+## Maintainer
+
+Maintainer contact: @lotushaross on GitHub (this repo's issues).
+Static analysis only: no deployment, no credential use, secret values in
+findings are redacted.
